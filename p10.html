@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Example - Text & JSON</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      min-height: 50px;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid #444;
+    }
+    th {
+      background: #f0f0f0;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <h2>AJAX Demo</h2>
+
+  <button id="btnLoadTextJS">a. Load Text (Plain JS)</button>
+  <button id="btnLoadTextJQ">b. Load Text (jQuery)</button>
+  <button id="btnLoadJSON">c. Load JSON (getJSON)</button>
+  <button id="btnParseJSON">d. Parse JSON (parseJSON)</button>
+
+  <div id="output">Output will appear here...</div>
+
+  <script>
+    document.getElementById('btnLoadTextJS').addEventListener('click', function() {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'text1.txt', true);
+      xhr.onload = function() {
+        if (xhr.status === 200) {
+          document.getElementById('output').innerText = xhr.responseText;
+        } else {
+          document.getElementById('output').innerText = 'Error loading text.';
+        }
+      };
+      xhr.send();
+    });
+
+    \$('#btnLoadTextJQ').click(function() {
+      \$.ajax({
+        url: 'text2.txt',
+        method: 'GET',
+        success: function(data) {
+          \$('#output').text(data);
+        },
+        error: function() {
+          \$('#output').text('Error loading text.');
+        }
+      });
+    });
+
+    \$('#btnLoadJSON').click(function() {
+      \$.getJSON('data.json', function(data) {
+        \$('#output').html(
+          `<strong>Name:</strong> ${data.name}<br>` +
+          `<strong>Age:</strong> ${data.age}<br>` +
+          `<strong>City:</strong> ${data.city}`
+        );
+      }).fail(function() {
+        \$('#output').text('Error loading JSON.');
+      });
+    });
+
+    \$('#btnParseJSON').click(function() {
+      \$.ajax({
+        url: 'data.json',
+        method: 'GET',
+        dataType: 'text',
+        success: function(response) {
+          var data = \$.parseJSON(response);
+          var html = `<table>
+            <tr><th>Name</th><th>Age</th><th>City</th></tr>
+            <tr><td>${data.name}</td><td>${data.age}</td><td>${data.city}</td></tr>
+          </table>`;
+          \$('#output').html(html);
+        },
+        error: function() {
+          \$('#output').text('Error parsing JSON.');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
