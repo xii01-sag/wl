@@ -1,73 +1,56 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>jQuery Append and Animate Example</title>
+  <title>jQuery Append and Animate</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin-top: 50px;
-    }
     #box {
       width: 100px;
       height: 100px;
-      background-color: red;
+      background: red;
       position: relative;
-      margin: 20px auto;
-    }
-    p, ul {
-      width: 300px;
-      margin: auto;
-      text-align: left;
-    }
-    button {
-      padding: 10px;
-      margin: 5px;
-      background: #4CAF50;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #45a049;
     }
   </style>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
+  <h2>jQuery Append and Animate</h2>
 
-  <h2>jQuery Append, Animate & Change Color</h2>
-
-  <p id="para">This is an existing paragraph.</p>
+  <p id="para">Existing Paragraph</p>
 
   <ul id="list">
     <li>Item 1</li>
-    <li>Item 2</li>
   </ul>
 
   <div id="box"></div>
 
-  <button id="appendBtn">Append Content</button>
-  <button id="animateBtn">Animate & Change Color</button>
+  <button id="append">Append</button>
+  <button id="animate">Animate</button>
 
   <script>
-    $(document).ready(function(){
-      $("#appendBtn").click(function(){
-        $("#para").append(" Appended text at the end.");
-        $("#list").append("<li>New appended item</li>");
+    $(document).ready(function() {
+      $("#append").click(function() {
+        $("#para").append(" New Text");
+        $("#list").append("<li>New Item</li>");
       });
 
-      $("#animateBtn").click(function(){
-        $("#box").animate({
-          left: '150px',
-          height: '150px',
-          width: '150px'
-        }, 1000, function(){
-          $(this).css("background-color", "blue");
-        });
+      $("#animate").click(function() {
+        $("#box")
+          .stop(true)
+          .css({
+            left: "0px",
+            width: "100px",
+            height: "100px",
+            background: "red"
+          })
+          .animate({
+            left: "150px",
+            width: "150px",
+            height: "150px"
+          }, 1000, function() {
+            $(this).css("background", "blue");
+          });
       });
     });
   </script>
-
 </body>
 </html>
