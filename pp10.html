@@ -1,107 +1,104 @@
+
+**`text1.txt`**
+
+This is the content loaded from text1.txt using Plain JavaScript AJAX.
+
+
+**`text2.txt`**
+
+This is the content loaded from text2.txt using jQuery AJAX.
+
+
+**`data.json`**
+
+{
+  "name": "Alice",
+  "age": 22,
+  "city": "Bangalore"
+}
+
+```
+
+**`index.html`*
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <title>AJAX Example - Text & JSON</title>
+  <title>AJAX Demo</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <style>
     body {
-      font-family: Arial, sans-serif;
+      font-family: Arial;
       margin: 30px;
     }
+
     button {
-      padding: 10px 15px;
+      padding: 10px;
       margin: 5px;
       cursor: pointer;
     }
+
     #output {
       margin-top: 20px;
       padding: 15px;
-      border: 1px solid #ccc;
-      min-height: 50px;
-    }
-    table {
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    th, td {
-      padding: 8px 12px;
-      border: 1px solid #444;
-    }
-    th {
-      background: #f0f0f0;
+      border: 1px solid gray;
     }
   </style>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-
   <h2>AJAX Demo</h2>
 
-  <button id="btnLoadTextJS">a. Load Text (Plain JS)</button>
-  <button id="btnLoadTextJQ">b. Load Text (jQuery)</button>
-  <button id="btnLoadJSON">c. Load JSON (getJSON)</button>
-  <button id="btnParseJSON">d. Parse JSON (parseJSON)</button>
+  <button onclick="loadJS()">a. Plain JS AJAX</button>
+  <button onclick="loadJQ()">b. jQuery AJAX</button>
+  <button onclick="loadJSON()">c. getJSON()</button>
+  <button onclick="parseJSON()">d. parseJSON()</button>
 
-  <div id="output">Output will appear here...</div>
+  <div id="output">Output appears here</div>
 
   <script>
-    document.getElementById('btnLoadTextJS').addEventListener('click', function() {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', 'text1.txt', true);
-      xhr.onload = function() {
-        if (xhr.status === 200) {
-          document.getElementById('output').innerText = xhr.responseText;
-        } else {
-          document.getElementById('output').innerText = 'Error loading text.';
-        }
+    function loadJS() {
+      var x = new XMLHttpRequest();
+      x.open("GET", "text1.txt", true);
+      x.onload = function() {
+        document.getElementById("output").innerText = x.responseText;
       };
-      xhr.send();
-    });
+      x.send();
+    }
 
-    \$('#btnLoadTextJQ').click(function() {
-      \$.ajax({
-        url: 'text2.txt',
-        method: 'GET',
+    function loadJQ() {
+      $.ajax({
+        url: "text2.txt",
         success: function(data) {
-          \$('#output').text(data);
-        },
-        error: function() {
-          \$('#output').text('Error loading text.');
+          $("#output").text(data);
         }
       });
-    });
+    }
 
-    \$('#btnLoadJSON').click(function() {
-      \$.getJSON('data.json', function(data) {
-        \$('#output').html(
-          `<strong>Name:</strong> ${data.name}<br>` +
-          `<strong>Age:</strong> ${data.age}<br>` +
-          `<strong>City:</strong> ${data.city}`
+    function loadJSON() {
+      $.getJSON("data.json", function(data) {
+        $("#output").html(
+          "Name: " + data.name + "<br>" +
+          "Age: " + data.age + "<br>" +
+          "City: " + data.city
         );
-      }).fail(function() {
-        \$('#output').text('Error loading JSON.');
       });
-    });
+    }
 
-    \$('#btnParseJSON').click(function() {
-      \$.ajax({
-        url: 'data.json',
-        method: 'GET',
-        dataType: 'text',
-        success: function(response) {
-          var data = \$.parseJSON(response);
-          var html = `<table>
-            <tr><th>Name</th><th>Age</th><th>City</th></tr>
-            <tr><td>${data.name}</td><td>${data.age}</td><td>${data.city}</td></tr>
-          </table>`;
-          \$('#output').html(html);
-        },
-        error: function() {
-          \$('#output').text('Error parsing JSON.');
-        }
-      });
-    });
+    function parseJSON() {
+      var txt = '{"name":"Alice","age":22,"city":"Bangalore"}';
+      var data = $.parseJSON(txt);
+      $("#output").html(
+        "Name: " + data.name + "<br>" +
+        "Age: " + data.age + "<br>" +
+        "City: " + data.city
+      );
+    }
   </script>
-
 </body>
 </html>
+
+
+### 2. Run the Program
+
+1. Open the **XAMPP Control Panel** and start the **Apache** server.
+2. Open your browser and visit `http://localhost/ajax-demo/index.html`.
+3. Click each button to test plain JS `XMLHttpRequest`, `$.ajax()`, `$.getJSON()`, and `$.parseJSON()`.
